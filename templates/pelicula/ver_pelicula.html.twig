@@ -1,0 +1,46 @@
+{# templates/pelicula/ver_pelicula.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div style="background-color: #141414; color: white; min-height: 100vh; padding: 40px; font-family: sans-serif;">
+
+        {# Botón para volver al catálogo #}
+        <a href="{{ path('app_reproductor') }}" style="color: #aaa; text-decoration: none; font-size: 1.1rem; display: inline-block; margin-bottom: 20px;">
+            ← Volver al catálogo
+        </a>
+
+        <div style="display: flex; gap: 40px; align-items: flex-start;">
+
+            {# Columna Izquierda: El reproductor de vídeo #}
+            <div style="flex: 2;">
+                {# Llamamos directamente a la ruta que sirve el archivo de vídeo #}
+                <video controls autoplay style="width: 100%; background: #000; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
+                    <source src="{{ path('play_pelicula', {'nombreArchivo': pelicula.rutaArchivo}) }}" type="video/{{ pelicula.formatoVideo|default('mp4') }}">
+                    Tu navegador no soporta el elemento de vídeo.
+                </video>
+            </div>
+
+            {# Columna Derecha: Información de la película #}
+            <div style="flex: 1;">
+                <h1 style="font-size: 2.5rem; margin-top: 0; margin-bottom: 10px;">{{ pelicula.titulo }}</h1>
+
+                <div style="color: #aaa; margin-bottom: 20px; font-size: 0.9rem;">
+                    <span>{{ pelicula.fechaEstreno ? pelicula.fechaEstreno|date('Y') : '' }}</span> •
+                    <span>{{ pelicula.duracionMin }} min</span> •
+                    <span style="border: 1px solid #aaa; padding: 2px 5px; border-radius: 3px;">{{ pelicula.clasificacionEdad|default('+0') }}</span>
+                </div>
+
+                <p style="font-size: 1.1rem; line-height: 1.5; margin-bottom: 20px;">
+                    {# El filtro raw permite que se aplique el HTML que guarda el TextEditorField de EasyAdmin #}
+                    {{ pelicula.descripcion|raw }}
+                </p>
+
+                <div>
+                    <strong>Géneros:</strong> <span style="color: #aaa;">{{ pelicula.generos|join(', ') }}</span><br>
+                    <strong>Audios:</strong> <span style="color: #aaa;">{{ pelicula.audios|join(', ') }}</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+{% endblock %}

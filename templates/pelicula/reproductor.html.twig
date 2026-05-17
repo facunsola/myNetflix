@@ -1,0 +1,46 @@
+{# templates/pelicula/reproductor.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div style="background-color: #141414; color: white; min-height: 100vh; padding: 20px; font-family: sans-serif;">
+
+        {# Cabecera con el botón de creación #}
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h1 style="margin: 0;">Mi Netflix</h1>
+
+            <a href="{{ url_crear }}" style="padding: 10px 20px; background: #007bff; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">
+                + Añadir Nueva Película
+            </a>
+        </div>
+
+        <h2>Catálogo de Películas</h2>
+
+        <div style="margin-bottom: 30px;">
+            <form method="GET" action="{{ path('app_reproductor') }}" style="display: flex; gap: 10px;">
+                <input type="text" name="genero" value="{{ genero_buscado }}" placeholder="Buscar por género..." style="padding: 12px; width: 350px; border-radius: 4px; border: none; background: #333; color: white;">
+                <button type="submit" style="padding: 12px 20px; background: #E50914; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Buscar</button>
+                {% if genero_buscado %}
+                    <a href="{{ path('app_reproductor') }}" style="padding: 12px 20px; background: #555; color: white; text-decoration: none; border-radius: 4px; display: flex; align-items: center;">Ver todas</a>
+                {% endif %}
+            </form>
+        </div>
+
+        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+            {% for pelicula in peliculas %}
+
+                {# Ahora cada película es un enlace normal a la nueva vista #}
+                <a href="{{ path('app_ver_pelicula', {'id': pelicula.id}) }}"
+                   style="text-decoration: none; color: inherit; width: 200px; transition: transform 0.2s; display: block;"
+                   onmouseover="this.style.transform='scale(1.05)'"
+                   onmouseout="this.style.transform='scale(1)'">
+
+                    <img src="{{ asset('uploads/portadas/' ~ pelicula.portadaUrl) }}" alt="{{ pelicula.titulo }}" style="width: 100%; height: 300px; object-fit: cover; border-radius: 5px;">
+                    <h3 style="font-size: 1.1rem; margin-top: 10px; margin-bottom: 5px;">{{ pelicula.titulo }}</h3>
+                    <span style="font-size: 0.8rem; color: #aaa;">{{ pelicula.generos|join(', ') }}</span>
+                </a>
+            {% else %}
+                <p>Aún no hay películas en el catálogo.</p>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
